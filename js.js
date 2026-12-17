@@ -1,6 +1,24 @@
 // retrive data frm local storage
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cart = loadCart();
 let editIndex = -1;
+
+function loadCart() {
+    try {
+        let saved = JSON.parse(localStorage.getItem("cart"));
+        return Array.isArray(saved) ? saved : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function escapeHTML(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
 
 // adding product
@@ -12,7 +30,7 @@ function addProduct() {
     let quantity = Number(document.getElementById("quantity").value);
 
     if (product === "" || price <= 0 ||
-        category === "" || quantity <= 0 ||
+        category === "" || quantity <= 0 || !Number.isInteger(quantity) ||
         document.getElementById("price").value === "" ||
         document.getElementById("quantity").value === "") {
 
@@ -62,10 +80,10 @@ function displayProducts() {
         output.innerHTML += `
             <tr>
                 <td>${index + 1}</td>
-                <td>${item.product}</td>
-                <td>₹${item.price}</td>
-                <td>${item.category}</td>
-                <td>${item.quantity}</td>
+                <td>${escapeHTML(item.product)}</td>
+                <td>₹${escapeHTML(item.price)}</td>
+                <td>${escapeHTML(item.category)}</td>
+                <td>${escapeHTML(item.quantity)}</td>
                 <td>
                     <button onclick="editProduct(${index})">Edit</button>
                     <button onclick="deleteProduct(${index})">Delete</button>
@@ -98,6 +116,14 @@ function deleteProduct(index) {
     if (confirm("Are you sure you want to delete this product?")) {
 
         cart.splice(index, 1);
+
+        if (index === editIndex) {
+            editIndex = -1;
+            clearInputs();
+            document.querySelector("button[onclick='addProduct()']").innerText = "Add to Cart";
+        } else if (index < editIndex) {
+            editIndex--;
+        }
 
         saveData();
         displayProducts();

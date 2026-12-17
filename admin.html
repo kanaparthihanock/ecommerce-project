@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+
+    <h2>Admin Panel</h2>
+    <a href="./js.html">Go to Shopping Cart</a>
+    <br><br>
+
+    <!-- section buttons -->
+    <button id="aboutBtn" onclick="showSection('about')">About</button>
+    <button id="contactBtn" onclick="showSection('contact')">Contact Details</button>
+
+    <!-- ABOUT SECTION -->
+    <div id="aboutSection">
+        <h3>About</h3>
+        <input type="text" id="aboutTitle" placeholder="Title">
+        <br><br>
+        <textarea id="aboutDescription" rows="4" cols="40" placeholder="Description"></textarea>
+        <br><br>
+        <button onclick="addAbout()">Save About</button>
+
+        <h3>Saved About Details</h3>
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="aboutOutput"></tbody>
+        </table>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="contactSection" style="display: none;">
+        <h3>Contact Details</h3>
+        <input type="text" id="contactName" placeholder="Name">
+        <input type="email" id="contactEmail" placeholder="Email">
+        <input type="tel" id="contactPhone" placeholder="Phone">
+        <br><br>
+        <textarea id="contactAddress" rows="3" cols="40" placeholder="Address"></textarea>
+        <br><br>
+        <button onclick="addContact()">Save Contact</button>
+
+        <h3>Saved Contact Details</h3>
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="contactOutput"></tbody>
+        </table>
+    </div>
+
+    <script src="./admin.js"></script>
+
+</body>
+</html>
