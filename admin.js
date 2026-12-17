@@ -99,12 +99,14 @@ function addContact() {
         return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!document.getElementById("contactEmail").checkValidity() ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         alert("Please enter a valid email");
         return;
     }
 
-    if (!/^[0-9+\-\s]{7,15}$/.test(phone)) {
+    let phoneDigits = phone.replace(/\D/g, "");
+    if (!/^\+?[0-9()\-\s]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
         alert("Please enter a valid phone number");
         return;
     }
